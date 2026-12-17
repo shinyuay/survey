@@ -1,0 +1,1275 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NB 自然美｜4D超緊膚山藥膠原 專屬處方測驗</title>
+    <style>
+        /* === 全局變數與重設 === */
+        :root {
+            --bg-dark: #032215;
+            --bg-emerald: #0b4a2e;
+            --accent-mint: #a8dab5;
+            --accent-glow: #d4f8dc;
+            --text-light: #f0f9f2;
+            --text-dark: #102a1d;
+            --glass-bg: rgba(255, 255, 255, 0.12);
+            --glass-border: rgba(255, 255, 255, 0.25);
+            --transition-smooth: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: "PingFang TC", "Microsoft JhengHei", "Helvetica Neue", Arial, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background: radial-gradient(circle at 80% 20%, #156e46 0%, var(--bg-emerald) 40%, var(--bg-dark) 100%);
+            color: var(--text-light);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            position: relative;
+            padding: 20px;
+        }
+
+        /* === 背景動態微光粒子 === */
+        .bg-orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(60px);
+            opacity: 0.4;
+            z-index: 0;
+            pointer-events: none;
+            animation: floatOrb 12s infinite alternate ease-in-out;
+        }
+        .orb-1 {
+            width: 300px;
+            height: 300px;
+            background: #6ee7b7;
+            top: -50px;
+            right: -50px;
+        }
+        .orb-2 {
+            width: 250px;
+            height: 250px;
+            background: #bae6fd;
+            bottom: -50px;
+            left: -50px;
+            animation-delay: -5s;
+        }
+
+        @keyframes floatOrb {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(-30px, 40px) scale(1.15); }
+        }
+
+        /* === 主容器 (毛玻璃卡片) === */
+        .app-container {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 560px;
+            background: rgba(10, 46, 30, 0.65);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid var(--glass-border);
+            border-radius: 28px;
+            padding: 32px 24px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+            overflow: hidden;
+        }
+
+        /* === 品牌頁首 === */
+        .brand-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+        }
+
+        .brand-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-nb {
+            font-size: 28px;
+            font-weight: 900;
+            letter-spacing: -2px;
+            background: linear-gradient(135deg, #fff, #a8dab5);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.1;
+        }
+
+        .logo-zh {
+            font-size: 14px;
+            letter-spacing: 2px;
+            font-weight: 600;
+        }
+
+        .logo-en {
+            font-size: 9px;
+            letter-spacing: 1px;
+            opacity: 0.8;
+        }
+
+        .badge {
+            background: rgba(168, 218, 181, 0.2);
+            border: 1px solid var(--accent-mint);
+            color: var(--accent-glow);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        /* === 頁面切換控制 === */
+        .screen {
+            display: none;
+            animation: fadeInUp 0.5s ease forwards;
+        }
+
+        .screen.active {
+            display: block;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(18px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* === 首頁視覺 === */
+        .intro-hero {
+            text-align: center;
+            padding: 10px 0 20px;
+        }
+
+        .intro-title {
+            font-size: 28px;
+            font-weight: 800;
+            line-height: 1.35;
+            margin-bottom: 12px;
+            background: linear-gradient(to right, #ffffff, #c7f0d3);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .intro-subtitle {
+            font-size: 15px;
+            color: #d1e7d8;
+            line-height: 1.6;
+            margin-bottom: 28px;
+        }
+
+        .product-showcase-svg {
+            width: 100%;
+            max-width: 260px;
+            margin: 0 auto 24px;
+            display: block;
+            filter: drop-shadow(0 10px 20px rgba(168, 218, 181, 0.25));
+        }
+
+        /* === 真實產品照裁切樣式（取自上傳海報） === */
+        .real-products-row {
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            gap: 10px;
+            margin: 0 auto 24px;
+            padding: 14px 12px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 20px;
+        }
+
+        .product-crop {
+            background-image: url('2D611721-3C02-40ED-88DD-754EAB4BFC0D.jpg');
+            background-repeat: no-repeat;
+            border-radius: 12px;
+            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.28);
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            flex-shrink: 0;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* 當外部圖片載入失敗時顯示的高質感瓶身備援樣式 */
+        .product-crop.fallback-mode {
+            background-image: none;
+            background: rgba(11, 74, 46, 0.55);
+            border: 1px solid rgba(168, 218, 181, 0.45);
+        }
+
+        .product-crop svg {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        .fallback-label {
+            font-size: 10px;
+            color: #d4f8dc;
+            font-weight: 700;
+            margin-top: 2px;
+            text-align: center;
+            line-height: 1.1;
+        }
+
+        .series-banner-fallback {
+            padding: 28px 16px;
+            text-align: center;
+            background: radial-gradient(circle at 50% 40%, rgba(168, 218, 181, 0.28) 0%, rgba(5, 42, 26, 0.92) 75%);
+        }
+
+        .series-banner-fallback-title {
+            font-size: 20px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            color: #e9fcf0;
+            margin-bottom: 6px;
+        }
+
+        .series-banner-fallback-sub {
+            font-size: 12px;
+            color: #a8dab5;
+            letter-spacing: 1px;
+        }
+
+        /* 眼凝霜（左側小罐） */
+        .crop-eye {
+            width: 68px;
+            height: 54px;
+            background-size: 820% auto;
+            background-position: 40.5% 86%;
+        }
+
+        /* 緊膚液（中高瓶身） */
+        .crop-toning {
+            width: 64px;
+            height: 118px;
+            background-size: 920% auto;
+            background-position: 50.8% 73%;
+        }
+
+        /* 緊膚精華（細長瓶身） */
+        .crop-essence {
+            width: 50px;
+            height: 98px;
+            background-size: 1120% auto;
+            background-position: 58.6% 76%;
+        }
+
+        /* 緊膚霜（右側圓罐） */
+        .crop-cream {
+            width: 82px;
+            height: 62px;
+            background-size: 680% auto;
+            background-position: 69.2% 83%;
+        }
+
+        /* 結果頁放大顯示真實產品照 */
+        .result-card .product-crop {
+            margin: 0 auto 12px;
+            border: 2px solid #9fd4b1;
+            box-shadow: 0 10px 22px rgba(11, 74, 46, 0.22);
+        }
+
+        /* === 新增：系列橫幅與成分升級圖片展示 === */
+        .series-banner-box {
+            margin: 0 auto 18px;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+            background: rgba(3, 34, 21, 0.5);
+        }
+
+        .series-banner-img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .formula-card {
+            background: #f2f9f4;
+            border-radius: 14px;
+            padding: 12px;
+            margin-bottom: 16px;
+            border: 1px solid #cce7d5;
+            text-align: left;
+        }
+
+        .formula-card-title {
+            font-size: 13px;
+            font-weight: 800;
+            color: #0a4d2c;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .formula-img {
+            width: 100%;
+            height: auto;
+            border-radius: 10px;
+            display: block;
+        }
+
+        /* 單品專屬詳情圖卡（精華液 / 精華霜） */
+        .product-slide-box {
+            background: #f2f9f4;
+            border-radius: 14px;
+            padding: 12px;
+            margin-bottom: 16px;
+            border: 1px solid #cce7d5;
+            text-align: left;
+        }
+
+        .product-slide-title {
+            font-size: 13px;
+            font-weight: 800;
+            color: #0a4d2c;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .product-slide-img {
+            width: 100%;
+            height: auto;
+            border-radius: 10px;
+            display: block;
+        }
+
+        .product-slide-fallback {
+            font-size: 12.5px;
+            color: #2c4a3a;
+            line-height: 1.65;
+            padding-top: 2px;
+        }
+
+        /* === 聯絡表單 Modal === */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(2, 20, 12, 0.78);
+            backdrop-filter: blur(8px);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            z-index: 50;
+        }
+
+        .modal-backdrop.show {
+            display: flex;
+            animation: fadeInUp 0.28s ease forwards;
+        }
+
+        .modal-card {
+            width: 100%;
+            max-width: 440px;
+            background: #093521;
+            border: 1px solid rgba(168, 218, 181, 0.35);
+            border-radius: 22px;
+            padding: 24px 20px;
+            color: var(--text-light);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.6);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+        }
+
+        .modal-title {
+            font-size: 18px;
+            font-weight: 800;
+            color: #e4faea;
+        }
+
+        .btn-close-modal {
+            background: rgba(255, 255, 255, 0.12);
+            border: none;
+            color: #fff;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            font-size: 18px;
+            cursor: pointer;
+        }
+
+        .form-group {
+            margin-bottom: 14px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--accent-mint);
+            margin-bottom: 6px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 14px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            background: rgba(255, 255, 255, 0.08);
+            color: #ffffff;
+            font-size: 15px;
+            outline: none;
+        }
+
+        .form-control:focus {
+            border-color: var(--accent-mint);
+            background: rgba(255, 255, 255, 0.14);
+        }
+
+        .form-control[readonly] {
+            opacity: 0.85;
+            background: rgba(168, 218, 181, 0.12);
+        }
+
+        .result-card .crop-eye {
+            width: 112px;
+            height: 88px;
+        }
+
+        .result-card .crop-toning {
+            width: 96px;
+            height: 148px;
+        }
+
+        .result-card .crop-essence {
+            width: 82px;
+            height: 136px;
+        }
+
+        .result-card .crop-cream {
+            width: 124px;
+            height: 94px;
+        }
+
+        /* === 按鈕樣式 === */
+        .btn-primary {
+            width: 100%;
+            padding: 16px 24px;
+            border: none;
+            border-radius: 16px;
+            background: linear-gradient(135deg, #c3eed0 0%, #68b885 100%);
+            color: var(--text-dark);
+            font-size: 17px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            cursor: pointer;
+            box-shadow: 0 10px 25px rgba(104, 184, 133, 0.35);
+            transition: var(--transition-smooth);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 14px 30px rgba(104, 184, 133, 0.5);
+        }
+
+        .btn-primary:active {
+            transform: translateY(1px);
+        }
+
+        .btn-secondary {
+            width: 100%;
+            padding: 14px 20px;
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            background: rgba(255, 255, 255, 0.08);
+            color: var(--text-light);
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            margin-top: 12px;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.16);
+        }
+
+        /* === 進度條 === */
+        .progress-wrapper {
+            margin-bottom: 24px;
+        }
+
+        .progress-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+            color: var(--accent-mint);
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.12);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #a8dab5, #e6f9eb);
+            border-radius: 10px;
+            transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+            box-shadow: 0 0 12px rgba(168, 218, 181, 0.6);
+        }
+
+        /* === 題目與選項 === */
+        .question-text {
+            font-size: 21px;
+            font-weight: 700;
+            line-height: 1.4;
+            margin-bottom: 22px;
+            color: #ffffff;
+        }
+
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .option-btn {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            width: 100%;
+            text-align: left;
+            padding: 16px 18px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 16px;
+            color: var(--text-light);
+            font-size: 15px;
+            line-height: 1.4;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+        }
+
+        .option-btn:hover {
+            background: rgba(168, 218, 181, 0.22);
+            border-color: var(--accent-mint);
+            transform: translateX(4px);
+        }
+
+        .option-icon {
+            font-size: 22px;
+            flex-shrink: 0;
+        }
+
+        /* === 結果頁 === */
+        .result-card {
+            background: rgba(255, 255, 255, 0.94);
+            color: var(--text-dark);
+            border-radius: 22px;
+            padding: 24px 20px;
+            text-align: center;
+            margin-bottom: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+        }
+
+        .result-tag {
+            display: inline-block;
+            background: #e1f4e6;
+            color: #0e5a36;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 12px;
+            border-radius: 20px;
+            margin-bottom: 10px;
+        }
+
+        .result-product-name {
+            font-size: 22px;
+            font-weight: 800;
+            color: #063820;
+            margin-bottom: 6px;
+        }
+
+        .result-product-en {
+            font-size: 11px;
+            color: #4f7360;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            margin-bottom: 16px;
+        }
+
+        .result-desc {
+            font-size: 14.5px;
+            line-height: 1.65;
+            color: #2c4a3a;
+            margin-bottom: 18px;
+            text-align: left;
+            background: #f2f9f4;
+            padding: 14px;
+            border-radius: 14px;
+            border-left: 4px solid #489f69;
+        }
+
+        .result-tips {
+            text-align: left;
+            font-size: 13.5px;
+            color: #2d4c3b;
+        }
+
+        .result-tips strong {
+            color: #0a4d2c;
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        /* === 結果頁分析動畫 === */
+        .analyzing-box {
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .spinner {
+            width: 56px;
+            height: 56px;
+            border: 4px solid rgba(168, 218, 181, 0.2);
+            border-top-color: var(--accent-mint);
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* === 輕量提示訊息 (取代 alert) === */
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%) translateY(80px);
+            background: #0d3b26;
+            color: #ffffff;
+            border: 1px solid var(--accent-mint);
+            padding: 12px 22px;
+            border-radius: 30px;
+            font-size: 14px;
+            font-weight: 600;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+            opacity: 0;
+            transition: all 0.35s ease;
+            z-index: 100;
+            pointer-events: none;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* === RWD 調整 === */
+        @media (max-width: 420px) {
+            .app-container {
+                padding: 24px 18px;
+                border-radius: 22px;
+            }
+            .intro-title {
+                font-size: 24px;
+            }
+            .question-text {
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 背景裝飾光暈 -->
+    <div class="bg-orb orb-1"></div>
+    <div class="bg-orb orb-2"></div>
+
+    <!-- 主互動容器 -->
+    <main class="app-container">
+        <!-- 品牌頁首 -->
+        <header class="brand-header">
+            <div class="brand-logo">
+                <span class="logo-nb">NB</span>
+                <div class="logo-text">
+                    <span class="logo-zh">東森自然美</span>
+                    <span class="logo-en">NATURAL BEAUTY</span>
+                </div>
+            </div>
+            <span class="badge">4D超緊膚升級</span>
+        </header>
+
+        <!-- 畫面 1：歡迎頁 -->
+        <section id="screen-intro" class="screen active">
+            <div class="intro-hero">
+                <!-- 加入 4D超緊膚山藥膠原系列主視覺圖（若無外部圖片則顯示精緻品牌視覺，不出現亂碼） -->
+                <div class="series-banner-box" id="series-banner-box">
+                    <img
+                        src="53EDDB69-EF5B-4BDC-A444-0DD839E00C54.webp"
+                        alt="4D超緊膚山藥膠原系列"
+                        class="series-banner-img"
+                        id="series-banner-img"
+                    >
+                    <div id="series-banner-fallback" class="series-banner-fallback" style="display: none;">
+                        <div class="series-banner-fallback-title">4D 超緊膚山藥膠原系列</div>
+                        <div class="series-banner-fallback-sub">NB 東森自然美 • 彈潤緊緻升級</div>
+                    </div>
+                </div>
+
+                <!-- 展示四款產品（優先顯示真實產品照，若環境找不到圖片則自動呈現 SVG 瓶身） -->
+                <div class="real-products-row" aria-label="4D超緊膚山藥膠原升級系列產品">
+                    <div class="product-crop crop-eye" data-product="eye" title="眼凝霜"></div>
+                    <div class="product-crop crop-toning" data-product="toning" title="緊膚液"></div>
+                    <div class="product-crop crop-essence" data-product="essence" title="緊膚精華"></div>
+                    <div class="product-crop crop-cream" data-product="cream" title="緊膚霜"></div>
+                </div>
+
+                <h1 class="intro-title">4D超緊膚山藥膠原<br>測出你的命定緊緻處方</h1>
+                <p class="intro-subtitle">
+                    只要回答 4 個生活與膚況小問題，立即分析您的肌齡需求，從四款升級明星商品中找出最適合您的專屬保養！
+                </p>
+                <button id="btn-start" class="btn-primary">開始肌膚檢測</button>
+            </div>
+        </section>
+
+        <!-- 畫面 2：測驗頁 -->
+        <section id="screen-quiz" class="screen">
+            <div class="progress-wrapper">
+                <div class="progress-meta">
+                    <span id="question-counter">問題 1 / 4</span>
+                    <span id="progress-percent">25%</span>
+                </div>
+                <div class="progress-track">
+                    <div id="progress-fill" class="progress-fill"></div>
+                </div>
+            </div>
+
+            <h2 id="question-text" class="question-text">題目載入中...</h2>
+            <div id="options-container" class="options-list"></div>
+        </section>
+
+        <!-- 畫面 3：分析動畫頁 -->
+        <section id="screen-analyzing" class="screen">
+            <div class="analyzing-box">
+                <div class="spinner"></div>
+                <h2 style="font-size: 20px; margin-bottom: 8px;">正在分析您的肌膚數據...</h2>
+                <p style="font-size: 14px; color: #c7e6d1;">匹配 NB 山藥膠原 4D 緊緻配方中</p>
+            </div>
+        </section>
+
+        <!-- 畫面 4：結果頁 -->
+        <section id="screen-result" class="screen">
+            <div class="result-card">
+                <span class="result-tag" id="result-tag">為您量身推薦</span>
+                <div id="result-svg-wrap" style="margin: 8px auto 12px; min-height: 88px; display: flex; justify-content: center; align-items: center;"></div>
+                <h2 class="result-product-name" id="result-name">產品名稱</h2>
+                <p class="result-product-en" id="result-en">Product English Name</p>
+                <p class="result-desc" id="result-desc">產品特色說明</p>
+
+                <!-- 加入產品升級策略-成分升級圖 -->
+                <div class="formula-card">
+                    <span class="formula-card-title">🔬 4D 成分升級解析（野山藥 × 水解膠原 × 冰川海藻 × 膠原蛋白胜肽）</span>
+                    <img
+                        src="4277A15E-4EB8-4C56-9670-08AC7B593DD9.jpg"
+                        alt="產品升級策略-成分升級"
+                        class="formula-img"
+                        id="formula-img"
+                    >
+                    <div id="formula-fallback" style="display: none; font-size: 12.5px; color: #2c4a3a; line-height: 1.6; padding-top: 4px;">
+                        • <strong>野山藥萃取</strong>：植物賀爾蒙，增強彈性、撫紋緊緻<br>
+                        • <strong>水解膠原蛋白</strong>：促進組織修護與膠原增生<br>
+                        • <strong>冰川海藻</strong>：提升屏障功能、逆轉老化效應<br>
+                        • <strong>膠原蛋白胜肽</strong>：深層修護、鞏固角質屏障
+                    </div>
+                </div>
+
+                <div class="result-tips">
+                    <strong>✨ 專業美容師使用建議</strong>
+                    <span id="result-tip-text">建議早晚清潔後使用...</span>
+                </div>
+            </div>
+
+            <!-- 將原本的複製結果按鈕改為「我有興趣與我連繫」 -->
+            <button id="btn-contact-interest" class="btn-primary">我有興趣與我連繫</button>
+            <button id="btn-restart" class="btn-secondary">重新測驗一次</button>
+        </section>
+    </main>
+
+    <!-- 聯絡表單彈窗 -->
+    <div id="contact-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3 id="modal-title" class="modal-title">我有興趣與我連繫</h3>
+                <button type="button" id="btn-close-modal" class="btn-close-modal" aria-label="關閉">×</button>
+            </div>
+            <p style="font-size: 13px; color: #cde8d6; margin-bottom: 16px; line-height: 1.5;">
+                留下您的聯絡資訊，專屬美容顧問將依照您的測驗結果與您聯繫，提供專屬保養諮詢。
+            </p>
+
+            <form id="lead-form">
+                <div class="form-group">
+                    <label class="form-label" for="input-name">您的姓名 *</label>
+                    <input type="text" id="input-name" name="name" class="form-control" placeholder="請輸入姓名" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="input-phone">聯絡電話 / LINE ID *</label>
+                    <input type="text" id="input-phone" name="contact" class="form-control" placeholder="例如：0912-345-678 或 LINE ID" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="input-product">測驗推薦產品</label>
+                    <input type="text" id="input-product" name="recommendedProduct" class="form-control" readonly>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="input-note">想詢問的肌膚問題或方便聯繫時段</label>
+                    <textarea id="input-note" name="note" class="form-control" rows="2" placeholder="例如：晚上 7 點後方便聯繫、想了解搭配優惠"></textarea>
+                </div>
+
+                <button type="submit" id="btn-submit-lead" class="btn-primary">送出聯繫需求</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 提示訊息框 -->
+    <div id="toast" class="toast">已複製結果！</div>
+
+    <script>
+        /**
+         * NB 東森自然美 4D超緊膚山藥膠原升級系列 - 產品資料庫
+         * 分數鍵值對應：
+         * toning  -> 緊膚液 (打底保濕、暢通吸收)
+         * essence -> 緊膚精華 (深層修護、彈力拉提)
+         * eye     -> 緊緻眼凝霜 (眼周細紋、浮腫暗沉)
+         * cream   -> 緊膚霜 (鎖水滋潤、輪廓封存)
+         */
+        const PRODUCTS = {
+            toning: {
+                tag: "前導補水冠軍",
+                name: "4D超緊膚山藥膠原 緊膚液",
+                en: "Advanced Firming Toning Extract",
+                cropClass: "crop-toning",
+                desc: "針對乾燥粗糙、保養品吸收不佳的肌膚設計。高滲透山藥膠原精萃能瞬間喚醒肌底，軟化老廢角質並打開吸收通道，讓後續保養效果加倍。",
+                tip: "早晚洗臉後，取適量於化妝棉或掌心輕拍全臉與頸部，也可針對兩頰乾燥處濕敷 3 分鐘，立即感受水潤澎彈！",
+                svg: `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="26" y="24" width="28" height="50" rx="4" fill="#9ed4b0" stroke="#0b4a2e" stroke-width="2"/>
+                        <rect x="28" y="8" width="24" height="16" rx="2" fill="#4e8a62"/>
+                        <line x1="28" y1="24" x2="52" y2="24" stroke="#fff" stroke-width="2"/>
+                        <text x="40" y="54" font-size="11" font-weight="bold" fill="#063820" text-anchor="middle">NB</text>
+                      </svg>`
+            },
+            essence: {
+                tag: "層層奢養 • 核心抗老主力",
+                name: "4D超緊膚山藥膠原精華液",
+                en: "4D Advanced Firming & Yam Collagen Essence",
+                cropClass: "crop-essence",
+                slideSrc: "S__148602887.jpg",
+                slideTitle: "💎 4D超緊膚山藥膠原精華液｜層層奢養 注入滿滿膠原新生能量",
+                slideFallback: "三重膠原＆膠原蛋白胜肽、墨西哥野山藥提取物、冰川海藻、天然鎖水磁石、ATP三磷酸腺苷，補充水分與養分，緊緻豐潤肌底。",
+                desc: "以創新科技提取高濃縮三重海洋膠原蛋白、墨西哥野山藥、冰川海藻等活性精華，搭配天然鎖水磁石與 ATP 三磷酸腺苷，補充肌膚水分及養分，有效緊緻豐潤肌底，使肌膚回復年輕緊實的光采。",
+                tip: "使用於緊膚液之後，取適量由下而上、由內而外輕柔提拉按摩至吸收，搭配天然鎖水磁石與 ATP 能量修護，強化彈力與保水。",
+                svg: `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="30" y="28" width="20" height="46" rx="3" fill="#82c99b" stroke="#0b4a2e" stroke-width="2"/>
+                        <rect x="31" y="14" width="18" height="14" rx="2" fill="#3a754e"/>
+                        <text x="40" y="55" font-size="9" font-weight="bold" fill="#063820" text-anchor="middle">NB</text>
+                      </svg>`
+            },
+            eye: {
+                tag: "睛亮細緻首選",
+                name: "4D超緊膚山藥膠原 眼凝霜",
+                en: "Anti-Wrinkle Firming Eye Gel Cream",
+                cropClass: "crop-eye",
+                desc: "眼周是最容易洩漏年齡的地方！清爽不黏膩的凝霜質地，能迅速撫平乾紋與細紋，舒緩長時間使用 3C 帶來的眼周疲勞，找回明亮有神的雙眼。",
+                tip: "取米粒大小於無名指腹，點壓在眼周與眼尾處，輕輕由眼頭往太陽穴方向滑動拉提，切忌用力拉扯。",
+                svg: `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="18" y="42" width="44" height="24" rx="5" fill="#b4e3c3" stroke="#0b4a2e" stroke-width="2"/>
+                        <rect x="20" y="32" width="40" height="10" rx="2" fill="#4e8a62"/>
+                        <text x="40" y="58" font-size="10" font-weight="bold" fill="#063820" text-anchor="middle">NB</text>
+                      </svg>`
+            },
+            cream: {
+                tag: "平滑細緻 • 奢華封存鎖水",
+                name: "4D超緊膚山藥膠原精華霜",
+                en: "4D Advanced Firming & Yam Collagen Cream",
+                cropClass: "crop-cream",
+                slideSrc: "S__148602884.jpg",
+                slideTitle: "🌿 4D超緊膚山藥膠原精華霜｜平滑細緻 豐潤肌底 締造細膩彈潤肌",
+                slideFallback: "三重膠原＆膠原蛋白胜肽、墨西哥野山藥提取物、冰川海藻、庫拉索蘆薈葉汁、積雪草提取物，立即緊實肌膚、撫平皺紋、豐潤肌底。",
+                desc: "以創新科技提取高濃縮三重海洋膠原蛋白、墨西哥野山藥、冰川海藻及天然植萃精華，結合庫拉索蘆薈葉汁與積雪草提取物，有效提升保水力與滋養度，立即緊實肌膚、撫平皺紋、豐潤肌底，逆轉肌齡。",
+                tip: "作為保養的最後一道步驟，在掌心溫熱後按壓全臉與頸部，積雪草與庫拉索蘆薈有助舒緩柔潤、減少鬆弛與乾燥不適。",
+                svg: `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="14" y="36" width="52" height="32" rx="6" fill="#7ec296" stroke="#0b4a2e" stroke-width="2"/>
+                        <rect x="16" y="24" width="48" height="12" rx="3" fill="#3a6e4b"/>
+                        <text x="40" y="56" font-size="12" font-weight="bold" fill="#063820" text-anchor="middle">NB</text>
+                      </svg>`
+            }
+        };
+
+        /**
+         * 測驗題目設計（共 4 題，涵蓋膚況、生活習慣、最在意部位、保養偏好）
+         */
+        const QUESTIONS = [
+            {
+                text: "每天照鏡子時，您目前最在意的肌膚困擾是？",
+                options: [
+                    { icon: "💧", label: "臉部乾燥緊繃，覺得保養品都吃不進去", scores: { toning: 3, cream: 1 } },
+                    { icon: "👁️", label: "眼周容易顯累，出現乾紋或細紋", scores: { eye: 3, essence: 1 } },
+                    { icon: "✨", label: "輪廓線條變模糊，兩頰缺乏彈力", scores: { essence: 3, cream: 1 } },
+                    { icon: "🌬️", label: "皮膚容易脫屑、粗糙，鎖不住水分", scores: { cream: 3, toning: 1 } }
+                ]
+            },
+            {
+                text: "您平常的生活型態最接近下列哪一種？",
+                options: [
+                    { icon: "📱", label: "長時間盯著電腦或手機，常熬夜追劇", scores: { eye: 3, toning: 1 } },
+                    { icon: "❄️", label: "整天待在冷氣房，水分流失特別快", scores: { cream: 3, toning: 1 } },
+                    { icon: "💼", label: "工作壓力大，感覺膚況暗沉又疲憊", scores: { essence: 3, eye: 1 } },
+                    { icon: "🏃", label: "常外出通勤，希望洗完臉快速補水", scores: { toning: 3, essence: 1 } }
+                ]
+            },
+            {
+                text: "在保養品的質地上，您最喜歡哪一種觸感？",
+                options: [
+                    { icon: "💦", label: "清爽水感、拍上臉立刻吸收", scores: { toning: 3 } },
+                    { icon: "🧪", label: "滑順精華、延展性好且能按摩拉提", scores: { essence: 3 } },
+                    { icon: "🫧", label: "輕盈凝霜、清爽不長肉芽", scores: { eye: 3 } },
+                    { icon: "🧈", label: "滋潤豐盈、給肌膚滿滿的安全感", scores: { cream: 3 } }
+                ]
+            },
+            {
+                text: "如果只能加強一個保養步驟，您會選擇？",
+                options: [
+                    { icon: "🌊", label: "前導醒膚，讓肌底喝飽水", scores: { toning: 3 } },
+                    { icon: "⚡", label: "深層抗老，注入高濃度緊緻修護", scores: { essence: 3 } },
+                    { icon: "👀", label: "重點呵護，讓雙眼重現神采", scores: { eye: 3 } },
+                    { icon: "🛡️", label: "終極封存，整晚鎖住膠原不流失", scores: { cream: 3 } }
+                ]
+            }
+        ];
+
+        // 遊戲狀態
+        let currentStep = 0;
+        let scoreMap = { toning: 0, essence: 0, eye: 0, cream: 0 };
+        let currentResultKey = "";
+        let selectedAnswers = [];
+        let hasRealProductImage = false;
+
+        // Google Apps Script Web App 網址（部署後請替換為您的 /exec 網址）
+        const GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbx7p-vrGzlkMBx_Hoaaee7JWidNiJPBMU6GtW4VpiYsD6hv8cyJEMKZTpAL6eHpXnEhYA/exec";
+
+        // DOM 元素參照
+        const screens = {
+            intro: document.getElementById("screen-intro"),
+            quiz: document.getElementById("screen-quiz"),
+            analyzing: document.getElementById("screen-analyzing"),
+            result: document.getElementById("screen-result")
+        };
+
+        const btnStart = document.getElementById("btn-start");
+        const btnRestart = document.getElementById("btn-restart");
+        const btnContactInterest = document.getElementById("btn-contact-interest");
+        const btnCloseModal = document.getElementById("btn-close-modal");
+        const btnSubmitLead = document.getElementById("btn-submit-lead");
+
+        const questionCounter = document.getElementById("question-counter");
+        const progressPercent = document.getElementById("progress-percent");
+        const progressFill = document.getElementById("progress-fill");
+        const questionText = document.getElementById("question-text");
+        const optionsContainer = document.getElementById("options-container");
+
+        const contactModal = document.getElementById("contact-modal");
+        const leadForm = document.getElementById("lead-form");
+        const toastEl = document.getElementById("toast");
+
+        // 偵測外部圖片是否成功載入，失敗時自動切換為內聯 SVG 瓶身與繁中備援文字
+        function setupImageFallbacks() {
+            const bannerImg = document.getElementById("series-banner-img");
+            const bannerFallback = document.getElementById("series-banner-fallback");
+            if (bannerImg && bannerFallback) {
+                bannerImg.addEventListener("error", () => {
+                    bannerImg.style.display = "none";
+                    bannerFallback.style.display = "block";
+                });
+            }
+
+            const formulaImg = document.getElementById("formula-img");
+            const formulaFallback = document.getElementById("formula-fallback");
+            if (formulaImg && formulaFallback) {
+                formulaImg.addEventListener("error", () => {
+                    formulaImg.style.display = "none";
+                    formulaFallback.style.display = "block";
+                });
+            }
+
+            const probe = new Image();
+            probe.onload = () => {
+                hasRealProductImage = true;
+            };
+            probe.onerror = () => {
+                hasRealProductImage = false;
+                document.querySelectorAll(".product-crop[data-product]").forEach(el => {
+                    const key = el.getAttribute("data-product");
+                    const prod = PRODUCTS[key];
+                    if (prod) {
+                        el.classList.add("fallback-mode");
+                        el.innerHTML = `${prod.svg}<span class="fallback-label">${el.getAttribute("title") || ""}</span>`;
+                    }
+                });
+            };
+            probe.src = "2D611721-3C02-40ED-88DD-754EAB4BFC0D.jpg";
+        }
+
+        // 切換畫面輔助函式
+        function showScreen(screenKey) {
+            Object.values(screens).forEach(el => el.classList.remove("active"));
+            screens[screenKey].classList.add("active");
+        }
+
+        // 顯示提示訊息 (不使用 alert)
+        function showToast(msg) {
+            toastEl.textContent = msg;
+            toastEl.classList.add("show");
+            setTimeout(() => {
+                toastEl.classList.remove("show");
+            }, 2400);
+        }
+
+        // 開始/重置測驗
+        function startQuiz() {
+            currentStep = 0;
+            scoreMap = { toning: 0, essence: 0, eye: 0, cream: 0 };
+            selectedAnswers = [];
+            renderQuestion();
+            showScreen("quiz");
+        }
+
+        // 渲染當前題目
+        function renderQuestion() {
+            const q = QUESTIONS[currentStep];
+            const total = QUESTIONS.length;
+            const percent = Math.round(((currentStep + 1) / total) * 100);
+
+            questionCounter.textContent = `問題 ${currentStep + 1} / ${total}`;
+            progressPercent.textContent = `${percent}%`;
+            progressFill.style.width = `${percent}%`;
+            questionText.textContent = q.text;
+
+            optionsContainer.innerHTML = "";
+            q.options.forEach(opt => {
+                const btn = document.createElement("button");
+                btn.className = "option-btn";
+                btn.innerHTML = `<span class="option-icon">${opt.icon}</span><span>${opt.label}</span>`;
+                btn.addEventListener("click", () => handleSelectOption(q.text, opt.label, opt.scores));
+                optionsContainer.appendChild(btn);
+            });
+        }
+
+        // 處理選項點擊
+        function handleSelectOption(questionLabel, answerLabel, scores) {
+            selectedAnswers.push({
+                question: questionLabel,
+                answer: answerLabel
+            });
+
+            for (const [key, val] of Object.entries(scores)) {
+                scoreMap[key] += val;
+            }
+
+            currentStep++;
+            if (currentStep < QUESTIONS.length) {
+                renderQuestion();
+            } else {
+                showAnalyzingAndResult();
+            }
+        }
+
+        // 顯示分析過場並計算最高分產品
+        function showAnalyzingAndResult() {
+            showScreen("analyzing");
+
+            setTimeout(() => {
+                let bestKey = "essence";
+                let maxScore = -1;
+
+                for (const [key, val] of Object.entries(scoreMap)) {
+                    if (val > maxScore) {
+                        maxScore = val;
+                        bestKey = key;
+                    }
+                }
+
+                currentResultKey = bestKey;
+                const prod = PRODUCTS[bestKey];
+
+                document.getElementById("result-tag").textContent = prod.tag;
+                if (hasRealProductImage) {
+                    document.getElementById("result-svg-wrap").innerHTML = `<div class="product-crop ${prod.cropClass}" title="${prod.name}"></div>`;
+                } else {
+                    document.getElementById("result-svg-wrap").innerHTML = `<div class="product-crop fallback-mode ${prod.cropClass}" title="${prod.name}">${prod.svg}</div>`;
+                }
+                document.getElementById("result-name").textContent = prod.name;
+                document.getElementById("result-en").textContent = prod.en;
+                document.getElementById("result-desc").textContent = prod.desc;
+                document.getElementById("result-tip-text").textContent = prod.tip;
+
+                // 若該產品有專屬詳情圖（精華液 S__148602887.jpg / 精華霜 S__148602884.jpg），於結果卡片中呈現
+                const resultCard = document.querySelector("#screen-result .result-card");
+                const existingSlideBox = document.getElementById("dynamic-product-slide");
+                if (existingSlideBox) {
+                    existingSlideBox.remove();
+                }
+
+                if (prod.slideSrc) {
+                    const slideBox = document.createElement("div");
+                    slideBox.id = "dynamic-product-slide";
+                    slideBox.className = "product-slide-box";
+                    slideBox.innerHTML = `
+                        <span class="product-slide-title">${prod.slideTitle}</span>
+                        <img src="${prod.slideSrc}" alt="${prod.name}" class="product-slide-img" id="dynamic-slide-img">
+                        <div class="product-slide-fallback" id="dynamic-slide-fallback" style="display:none;">${prod.slideFallback}</div>
+                    `;
+                    const formulaCard = resultCard.querySelector(".formula-card");
+                    resultCard.insertBefore(slideBox, formulaCard);
+
+                    const slideImg = document.getElementById("dynamic-slide-img");
+                    const slideFallback = document.getElementById("dynamic-slide-fallback");
+                    slideImg.addEventListener("error", () => {
+                        slideImg.style.display = "none";
+                        slideFallback.style.display = "block";
+                    });
+                }
+
+                showScreen("result");
+            }, 1300);
+        }
+
+        // 開啟聯絡表單 Modal
+        function openContactModal() {
+            const prod = PRODUCTS[currentResultKey] || PRODUCTS.essence;
+            document.getElementById("input-product").value = `${prod.name}（${prod.tag}）`;
+            contactModal.classList.add("show");
+            document.getElementById("input-name").focus();
+        }
+
+        // 關閉聯絡表單 Modal
+        function closeContactModal() {
+            contactModal.classList.remove("show");
+        }
+
+        /**
+         * 送出表單資料至 Google Apps Script
+         * 採用 Content-Type: text/plain 搭配 mode: 'no-cors'，
+         * 避免瀏覽器對跨網域 Apps Script 觸發 OPTIONS 預檢（CORS preflight）失敗。
+         */
+        async function submitLeadForm(event) {
+            event.preventDefault();
+
+            const name = document.getElementById("input-name").value.trim();
+            const contact = document.getElementById("input-phone").value.trim();
+            const recommendedProduct = document.getElementById("input-product").value.trim();
+            const note = document.getElementById("input-note").value.trim();
+
+            if (!name || !contact) {
+                showToast("請填寫您的姓名與聯絡方式");
+                return;
+            }
+
+            const payload = {
+                timestamp: new Date().toISOString(),
+                name: name,
+                contact: contact,
+                recommendedProduct: recommendedProduct,
+                note: note,
+                answersSummary: selectedAnswers.map((item, idx) => `Q${idx + 1}: ${item.answer}`).join(" | "),
+                source: "NB 4D超緊膚山藥膠原互動測驗"
+            };
+
+            btnSubmitLead.disabled = true;
+            btnSubmitLead.textContent = "資料傳送中...";
+
+            try {
+                if (!GAS_WEB_APP_URL || GAS_WEB_APP_URL.includes("YOUR_DEPLOYMENT_ID")) {
+                    // 尚未填入正式 GAS 網址時的友善提示
+                    console.log("待寫入 Google 試算表資料：", payload);
+                    showToast("已記錄您的需求！請填入 GAS 網址以寫入試算表");
+                    leadForm.reset();
+                    closeContactModal();
+                    return;
+                }
+
+                await fetch(GAS_WEB_APP_URL, {
+                    method: "POST",
+                    mode: "no-cors",
+                    headers: {
+                        "Content-Type": "text/plain;charset=utf-8"
+                    },
+                    body: JSON.stringify(payload)
+                });
+
+                showToast("已收到您的聯繫需求！美容顧問將盡快與您聯繫");
+                leadForm.reset();
+                closeContactModal();
+            } catch (error) {
+                console.error("送出表單發生錯誤：", error);
+                showToast("傳送失敗，請稍後再試或直接聯繫我們");
+            } finally {
+                btnSubmitLead.disabled = false;
+                btnSubmitLead.textContent = "送出聯繫需求";
+            }
+        }
+
+        // 綁定事件
+        btnStart.addEventListener("click", startQuiz);
+        btnRestart.addEventListener("click", startQuiz);
+        btnContactInterest.addEventListener("click", openContactModal);
+        btnCloseModal.addEventListener("click", closeContactModal);
+        contactModal.addEventListener("click", (e) => {
+            if (e.target === contactModal) {
+                closeContactModal();
+            }
+        });
+        leadForm.addEventListener("submit", submitLeadForm);
+        setupImageFallbacks();
+    </script>
+</body>
+</html>
